@@ -1,6 +1,6 @@
 // Fortuna Laundry Dashboard V10.5 — shared configuration and state
 // Production URL (workflow harus Active). URL /webhook-test/... hanya hidup saat n8n 'Listen for test event'.
-const WEBHOOK_URL='https://n8n-mzbmiib3etk4.kangkung.sumopod.my.id/webhook/fortuna-v5';
+const WEBHOOK_URL='https://n8n-mzbmiib3etk4.kangkung.sumopod.my.id/webhook/3219ea16-3ba0-4a9b-b815-9e70ed309c56';
 const PACKAGE_CUSTOM_OPTION='__CUSTOM__';
 // Katalog bawaan: dipakai sebagai cadangan bila pricelist backend kosong / tidak bisa dimuat.
 const DEFAULT_PACKAGE_CATALOG={
