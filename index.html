@@ -15,7 +15,6 @@
     <button onclick="showTab('deadline')" data-tab="deadline" class="navbtn w-full text-left rounded-xl px-4 py-3 font-bold text-sm flex items-center"><i class="fa-solid fa-clock w-5"></i><span class="sidebar-label">Deadline Dashboard</span></button>
     <button onclick="showTab('expense')" data-tab="expense" class="navbtn w-full text-left rounded-xl px-4 py-3 font-bold text-sm flex items-center"><i class="fa-solid fa-money-bill-wave w-5"></i><span class="sidebar-label">Log Finance</span></button>
     <button onclick="showTab('pricelist')" data-tab="pricelist" class="navbtn w-full text-left rounded-xl px-4 py-3 font-bold text-sm flex items-center"><i class="fa-solid fa-tags w-5"></i><span class="sidebar-label">Pricelist</span></button>
-    <button onclick="showTab('tracker')" data-tab="tracker" class="navbtn w-full text-left rounded-xl px-4 py-3 font-bold text-sm flex items-center"><i class="fa-solid fa-weight-hanging w-5"></i><span class="sidebar-label">Tracker Instansi</span></button>
   </nav>
   <div class="mt-auto p-3 text-[10px] text-slate-400 font-semibold sidebar-foot">Fortuna Laundry V10.6</div>
 </aside>
@@ -129,46 +128,6 @@
   </div>
 </section>
 
-<section id="tab-tracker" class="tab hidden space-y-4">
-  <div class="flex items-center justify-between gap-3">
-    <div><h2 class="text-xl font-extrabold">Tracker Instansi</h2><p class="text-sm text-slate-500 mt-1">Catat dan pantau total berat laundry harian setiap instansi.</p></div>
-    <button id="trackerRefreshBtn" onclick="loadTracker()" class="btn bg-white border border-slate-200 rounded-xl px-3 py-2 font-bold text-sm"><i id="trackerRefreshIcon" class="fa-solid fa-rotate-right mr-1"></i><span class="hidden sm:inline">Refresh</span></button>
-  </div>
-  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-    <div class="card p-4"><div class="text-[10px] font-black text-slate-500">TOTAL BERAT</div><div id="trackerTotalKg" class="text-xl sm:text-2xl font-black mt-1">0 kg</div><div id="trackerRangeLabel" class="text-[10px] text-slate-400 mt-1">Semua tanggal</div></div>
-    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">SECATA</div><div id="trackerSecata" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
-    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">SECABA</div><div id="trackerSecaba" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
-    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">PUSPOMAD</div><div id="trackerPuspomad" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
-    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">DIKTUBASUS</div><div id="trackerDiktubasus" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
-    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">CABAREG</div><div id="trackerCabareg" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
-  </div>
-  <div class="grid lg:grid-cols-[340px_1fr] gap-4 items-start">
-    <section class="card p-5 lg:sticky lg:top-24">
-      <div class="flex items-center justify-between gap-3 mb-4"><div><h3 class="font-extrabold text-lg">Input Berat Harian</h3><p class="text-xs text-slate-500 mt-1">Masukkan total kg per instansi.</p></div><span class="w-9 h-9 rounded-xl bg-emerald-50 text-[#0F5A47] flex items-center justify-center"><i class="fa-solid fa-weight-hanging"></i></span></div>
-      <form id="trackerForm" onsubmit="saveTracker(event)" class="space-y-3">
-        <label class="block"><span class="label">INSTANSI</span><select id="trackerInstansi" class="input" required><option value="SECATA">SECATA</option><option value="SECABA">SECABA</option><option value="PUSPOMAD">PUSPOMAD</option><option value="DIKTUBASUS">DIKTUBASUS</option><option value="CABAREG">CABAREG</option></select></label>
-        <label class="block"><span class="label">TOTAL BERAT (KG)</span><input id="trackerBerat" class="input" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Contoh: 125.5" required></label>
-        <label class="block"><span class="label">TANGGAL</span><input id="trackerTanggal" class="input" type="date" required></label>
-        <button id="trackerSaveBtn" type="submit" class="btn w-full bg-[#0F5A47] text-white rounded-xl py-3 font-extrabold"><i id="trackerSaveIcon" class="fa-solid fa-floppy-disk mr-1"></i><span id="trackerSaveText">Simpan Catatan</span></button>
-      </form>
-      <p class="text-[10px] text-slate-400 mt-3">Setiap penyimpanan membuat catatan baru. Input berulang pada tanggal yang sama tetap tersimpan sebagai baris terpisah.</p>
-    </section>
-    <section class="card overflow-hidden">
-      <div class="p-4 border-b border-slate-100 space-y-3">
-        <div><h3 class="font-extrabold text-lg">Riwayat Berat Instansi</h3><p id="trackerCount" class="text-xs text-slate-500 mt-0.5">Memuat...</p></div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <label class="block"><span class="label">DARI TANGGAL</span><input id="trackerDateFrom" type="date" class="input" onchange="renderTracker()"></label>
-          <label class="block"><span class="label">SAMPAI TANGGAL</span><input id="trackerDateTo" type="date" class="input" onchange="renderTracker()"></label>
-          <label class="block"><span class="label">INSTANSI</span><select id="trackerFilter" class="input" onchange="renderTracker()"><option value="ALL">Semua instansi</option><option>SECATA</option><option>SECABA</option><option>PUSPOMAD</option><option>DIKTUBASUS</option><option>CABAREG</option></select></label>
-        </div>
-      </div>
-      <div class="table-scroll"><table class="w-full">
-        <thead class="sticky top-0 bg-[#faf9f7] z-10"><tr class="text-[10px] font-black text-slate-500"><th class="text-left px-4 py-3">TANGGAL</th><th class="text-left px-4 py-3">INSTANSI</th><th class="text-right px-4 py-3">TOTAL BERAT</th></tr></thead>
-        <tbody id="trackerRows"><tr><td colspan="3" class="px-4 py-8 text-center text-sm text-slate-400">Belum ada data.</td></tr></tbody>
-      </table></div>
-    </section>
-  </div>
-</section>
 <section id="tab-pricelist" class="tab hidden space-y-4">
   <div class="flex items-center justify-between gap-3">
     <div><h2 class="text-xl font-extrabold">Pricelist</h2><p class="text-sm text-slate-500 mt-1">Atur paket, satuan, harga, dan deadline. Perubahan langsung dipakai di form order.</p></div>
@@ -207,7 +166,7 @@
 
 </main></div></div>
 
-<div id="drawerBackdrop" onclick="toggleMobileDrawer()" class="drawer-backdrop fixed inset-0 z-40 bg-black/40"></div><aside id="mobileDrawer" class="mobile-drawer fixed left-0 top-0 bottom-0 z-50 w-72 bg-white p-5 shadow-2xl"><div class="flex items-center justify-between mb-8"><b class="text-lg">FORTUNA</b><button onclick="toggleMobileDrawer()" class="w-10 h-10 rounded-xl bg-slate-100"><i class="fa-solid fa-xmark"></i></button></div><div class="space-y-2"><button onclick="toggleMobileDrawer();showTab('ops')" class="w-full text-left rounded-xl px-4 py-3 font-bold bg-emerald-50 text-[#0F5A47]"><i class="fa-solid fa-table-columns w-5"></i> Operasional Dashboard</button><button onclick="toggleMobileDrawer();showTab('deadline')" class="w-full text-left rounded-xl px-4 py-3 font-bold text-slate-700"><i class="fa-solid fa-clock w-5"></i> Deadline Dashboard</button><button onclick="toggleMobileDrawer();showTab('expense')" class="w-full text-left rounded-xl px-4 py-3 font-bold text-slate-700"><i class="fa-solid fa-money-bill-wave w-5"></i> Log Finance</button><button onclick="toggleMobileDrawer();showTab('pricelist')" class="w-full text-left rounded-xl px-4 py-3 font-bold text-slate-700"><i class="fa-solid fa-tags w-5"></i> Pricelist</button><button onclick="toggleMobileDrawer();showTab('tracker')" class="w-full text-left rounded-xl px-4 py-3 font-bold text-slate-700"><i class="fa-solid fa-weight-hanging w-5"></i> Tracker Instansi</button></div></aside><div id="previewModal" class="modal fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"><div class="modal-box bg-white rounded-2xl max-w-md w-full max-h-[92vh] overflow-auto p-4"><div class="flex justify-between items-center mb-3"><div><h3 id="previewTitle" class="font-extrabold">Preview Struk</h3><p id="previewSubtitle" class="text-[11px] text-slate-500 mt-0.5">Periksa sebelum menyimpan</p></div><button onclick="closeModal('previewModal')" class="w-9 h-9 rounded-xl bg-slate-100"><i class="fa-solid fa-xmark"></i></button></div><div id="receiptPreview" class="bg-slate-100 p-2 rounded-xl flex justify-center overflow-auto"></div><div class="grid gap-2 mt-4"><button id="previewCreatePrint" onclick="confirmCreate(true,false)" class="btn bg-[#0F5A47] text-white rounded-xl py-3 font-extrabold">Cetak Struk dan Simpan</button><button id="previewCreatePrintWa" onclick="confirmCreate(true,true)" class="btn bg-slate-900 text-white rounded-xl py-3 font-extrabold">Cetak Struk dan Kirimkan WA</button><button id="previewCreateSave" onclick="confirmCreate(false,false)" class="btn bg-slate-100 rounded-xl py-3 font-extrabold">Simpan Tanpa Cetak</button><button id="previewReprint" onclick="confirmReprint()" class="hidden btn bg-[#0F5A47] text-white rounded-xl py-3 font-extrabold">Cetak Struk</button><button onclick="closeModal('previewModal')" class="py-2 text-sm font-bold text-slate-500">Batal</button></div></div></div>
+<div id="drawerBackdrop" onclick="toggleMobileDrawer()" class="drawer-backdrop fixed inset-0 z-40 bg-black/40"></div><aside id="mobileDrawer" class="mobile-drawer fixed left-0 top-0 bottom-0 z-50 w-72 bg-white p-5 shadow-2xl"><div class="flex items-center justify-between mb-8"><b class="text-lg">FORTUNA</b><button onclick="toggleMobileDrawer()" class="w-10 h-10 rounded-xl bg-slate-100"><i class="fa-solid fa-xmark"></i></button></div><div class="space-y-2"><button onclick="toggleMobileDrawer();showTab('ops')" class="w-full text-left rounded-xl px-4 py-3 font-bold bg-emerald-50 text-[#0F5A47]"><i class="fa-solid fa-table-columns w-5"></i> Operasional Dashboard</button><button onclick="toggleMobileDrawer();showTab('deadline')" class="w-full text-left rounded-xl px-4 py-3 font-bold text-slate-700"><i class="fa-solid fa-clock w-5"></i> Deadline Dashboard</button><button onclick="toggleMobileDrawer();showTab('expense')" class="w-full text-left rounded-xl px-4 py-3 font-bold text-slate-700"><i class="fa-solid fa-money-bill-wave w-5"></i> Log Finance</button><button onclick="toggleMobileDrawer();showTab('pricelist')" class="w-full text-left rounded-xl px-4 py-3 font-bold text-slate-700"><i class="fa-solid fa-tags w-5"></i> Pricelist</button></div></aside><div id="previewModal" class="modal fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"><div class="modal-box bg-white rounded-2xl max-w-md w-full max-h-[92vh] overflow-auto p-4"><div class="flex justify-between items-center mb-3"><div><h3 id="previewTitle" class="font-extrabold">Preview Struk</h3><p id="previewSubtitle" class="text-[11px] text-slate-500 mt-0.5">Periksa sebelum menyimpan</p></div><button onclick="closeModal('previewModal')" class="w-9 h-9 rounded-xl bg-slate-100"><i class="fa-solid fa-xmark"></i></button></div><div id="receiptPreview" class="bg-slate-100 p-2 rounded-xl flex justify-center overflow-auto"></div><div class="grid gap-2 mt-4"><button id="previewCreatePrint" onclick="confirmCreate(true,false)" class="btn bg-[#0F5A47] text-white rounded-xl py-3 font-extrabold">Cetak Struk dan Simpan</button><button id="previewCreatePrintWa" onclick="confirmCreate(true,true)" class="btn bg-slate-900 text-white rounded-xl py-3 font-extrabold">Cetak Struk dan Kirimkan WA</button><button id="previewCreateSave" onclick="confirmCreate(false,false)" class="btn bg-slate-100 rounded-xl py-3 font-extrabold">Simpan Tanpa Cetak</button><button id="previewReprint" onclick="confirmReprint()" class="hidden btn bg-[#0F5A47] text-white rounded-xl py-3 font-extrabold">Cetak Struk</button><button onclick="closeModal('previewModal')" class="py-2 text-sm font-bold text-slate-500">Batal</button></div></div></div>
 <div id="waModal" class="modal fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"><div class="modal-box bg-white rounded-2xl max-w-md w-full p-5"><div class="flex justify-between items-start"><div><h3 class="font-extrabold text-lg">WhatsApp Customer</h3><p id="waOrderInfo" class="text-xs text-slate-500 mt-1"></p></div><button onclick="closeModal('waModal')" class="w-9 h-9 rounded-xl bg-slate-100"><i class="fa-solid fa-xmark"></i></button></div><div class="mt-4 rounded-xl bg-slate-50 border border-slate-100 p-3"><div class="text-[10px] font-black text-slate-500 uppercase">Link cek status cucian</div><div id="waStatusLink" class="text-xs font-bold mt-1 break-all"></div></div><div class="grid gap-2 mt-4"><button onclick="sendWAOption('ready')" class="btn bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-xl py-3 font-extrabold text-left px-4"><i class="fa-solid fa-shirt mr-2"></i>Pesanan selesai & siap diambil</button><button onclick="sendWAOption('status')" class="btn bg-slate-50 border border-slate-200 rounded-xl py-3 font-extrabold text-left px-4"><i class="fa-solid fa-link mr-2"></i>Kirim link cek status cucian</button><button onclick="sendWAOption('chat')" class="btn bg-[#0F5A47] text-white rounded-xl py-3 font-extrabold text-left px-4"><i class="fa-brands fa-whatsapp mr-2"></i>Hubungkan saja ke WhatsApp</button></div><button onclick="closeModal('waModal')" class="w-full py-3 text-sm font-bold text-slate-500">Batal</button></div></div>
  <div id="editModal" class="modal fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
   <div class="modal-box bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-auto p-5">
@@ -260,7 +219,6 @@ function selectOrderMode(mode){
 <script src="js/deadline.js"></script>
 <script src="js/expense.js"></script>
 <script src="js/pricelist.js"></script>
-<script src="js/tracker.js"></script>
 <script src="js/printer.js"></script>
 <script src="js/whatsapp.js"></script>
 <script src="js/numpad.js"></script>
