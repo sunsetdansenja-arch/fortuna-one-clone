@@ -56,7 +56,9 @@ function renderTracker() {
   if ($('trackerTotalKg')) $('trackerTotalKg').textContent = trackerKg(total);
   if ($('trackerSecata')) $('trackerSecata').textContent = trackerKg(sumFor(['SECATA']));
   if ($('trackerSecaba')) $('trackerSecaba').textContent = trackerKg(sumFor(['SECABA']));
-  if ($('trackerOther')) $('trackerOther').textContent = trackerKg(sumFor(['PUSPOMAD','DIKTUBASUS','CABAREG']));
+  if ($('trackerPuspomad')) $('trackerPuspomad').textContent = trackerKg(sumFor(['PUSPOMAD']));
+  if ($('trackerDiktubasus')) $('trackerDiktubasus').textContent = trackerKg(sumFor(['DIKTUBASUS']));
+  if ($('trackerCabareg')) $('trackerCabareg').textContent = trackerKg(sumFor(['CABAREG']));
   if ($('trackerRangeLabel')) {
     const from = $('trackerDateFrom')?.value, to = $('trackerDateTo')?.value;
     $('trackerRangeLabel').textContent = from || to ? (from || 'Awal') + ' — ' + (to || 'Sekarang') : 'Semua tanggal';
