@@ -134,11 +134,13 @@
     <div><h2 class="text-xl font-extrabold">Tracker Instansi</h2><p class="text-sm text-slate-500 mt-1">Catat dan pantau total berat laundry harian setiap instansi.</p></div>
     <button id="trackerRefreshBtn" onclick="loadTracker()" class="btn bg-white border border-slate-200 rounded-xl px-3 py-2 font-bold text-sm"><i id="trackerRefreshIcon" class="fa-solid fa-rotate-right mr-1"></i><span class="hidden sm:inline">Refresh</span></button>
   </div>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-    <div class="card p-4"><div class="text-[10px] font-black text-slate-500">TOTAL BERAT TERFILTER</div><div id="trackerTotalKg" class="text-2xl font-black mt-1">0 kg</div><div id="trackerRangeLabel" class="text-[10px] text-slate-400 mt-1">Semua tanggal</div></div>
-    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">SECATA</div><div id="trackerSecata" class="text-2xl font-black mt-1">0 kg</div><div class="text-[10px] text-slate-400 mt-1">Total tercatat</div></div>
-    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">SECABA</div><div id="trackerSecaba" class="text-2xl font-black mt-1">0 kg</div><div class="text-[10px] text-slate-400 mt-1">Total tercatat</div></div>
-    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">PUSPOMAD / LAINNYA</div><div id="trackerOther" class="text-2xl font-black mt-1">0 kg</div><div class="text-[10px] text-slate-400 mt-1">Total tercatat</div></div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+    <div class="card p-4"><div class="text-[10px] font-black text-slate-500">TOTAL BERAT</div><div id="trackerTotalKg" class="text-xl sm:text-2xl font-black mt-1">0 kg</div><div id="trackerRangeLabel" class="text-[10px] text-slate-400 mt-1">Semua tanggal</div></div>
+    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">SECATA</div><div id="trackerSecata" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
+    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">SECABA</div><div id="trackerSecaba" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
+    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">PUSPOMAD</div><div id="trackerPuspomad" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
+    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">DIKTUBASUS</div><div id="trackerDiktubasus" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
+    <div class="card p-4"><div class="text-[10px] font-black text-[#0F5A47]">CABAREG</div><div id="trackerCabareg" class="text-xl sm:text-2xl font-black mt-1">0 kg</div></div>
   </div>
   <div class="grid lg:grid-cols-[340px_1fr] gap-4 items-start">
     <section class="card p-5 lg:sticky lg:top-24">
